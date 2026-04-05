@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Reclaim">
+<meta name="theme-color" content="#0f1114">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.svg">
+<title>Project Reclaim</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f1114;--s:#1a1d23;--s2:#22262e;--a:#4ade80;--ad:#22543d;--ag:rgba(74,222,128,.15);--t:#e8e8e8;--td:#8b8f96;--tm:#5a5e66;--b:#2a2e36;--o:#fb923c;--bl:#60a5fa;--pu:#c084fc;--re:#f87171;--w:#fbbf24;--c:#38bdf8;--r:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{overflow-x:hidden;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--t);min-height:100dvh;-webkit-font-smoothing:antialiased;overscroll-behavior-y:contain}
+.ctr{max-width:720px;margin:0 auto;padding:20px 16px 90px}
+.hero{text-align:center;padding:24px 0 20px;position:relative}
+.hero::after{content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:60px;height:3px;background:var(--a);border-radius:2px}
+.hero h1{font-family:'DM Serif Display',serif;font-size:2rem;background:linear-gradient(135deg,var(--a),#86efac);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero .su{font-size:.83rem;color:var(--td);font-weight:500;margin-top:4px}
+.bdg{display:inline-block;margin-top:8px;padding:3px 10px;background:var(--ad);color:var(--a);font-size:.7rem;font-weight:600;border-radius:20px;text-transform:uppercase;letter-spacing:.5px}
+.pro{background:var(--s);border:1px solid var(--b);border-radius:var(--r);padding:14px;margin:20px 0}
+.pro h3{font-size:.68rem;text-transform:uppercase;letter-spacing:1px;color:var(--tm);margin-bottom:8px}
+.pg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pi .l{font-size:.66rem;color:var(--tm);text-transform:uppercase;letter-spacing:.5px}
+.pi .v{font-size:.82rem;font-weight:600}
+.tabs{display:flex;gap:3px;background:var(--s);border-radius:var(--r);padding:3px;margin-bottom:18px;overflow-x:auto}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:1;padding:9px 10px;border:none;background:0;color:var(--tm);font-family:inherit;font-size:.76rem;font-weight:600;cursor:pointer;border-radius:8px;white-space:nowrap;min-height:42px}
+.tabs button.on{background:var(--ad);color:var(--a)}
+.tc{display:none}.tc.on{display:block}
+.wh{display:flex;align-items:center;gap:8px;margin-bottom:10px;cursor:pointer;padding:11px 12px;background:var(--s);border:1px solid var(--b);border-radius:var(--r);min-height:50px}
+.wh:active{background:var(--s2)}
+.wn{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--a);min-width:28px}
+.wi{flex:1}
+.wt{font-size:.88rem;font-weight:600}
+.wd{font-size:.73rem;color:var(--td);margin-top:1px}
+.wg{font-size:1rem;color:var(--tm);transition:transform .3s}
+.wg.op{transform:rotate(180deg)}
+.wc{display:none;flex-direction:column;gap:8px;padding-left:4px;margin-bottom:18px}
+.wc.op{display:flex}
+.dy{background:var(--s);border:1px solid var(--b);border-radius:var(--r);overflow:hidden}
+.dh{display:flex;align-items:center;justify-content:space-between;padding:11px 12px;cursor:pointer;min-height:46px}
+.dh:active{background:rgba(255,255,255,.02)}
+.dn{font-weight:700;font-size:.85rem}
+.df{font-size:.7rem;color:var(--td);margin-left:5px}
+.dd{font-size:.7rem;color:var(--tm);background:var(--bg);padding:2px 7px;border-radius:5px}
+.dc{display:none;padding:0 12px 12px}
+.dc.op{display:block}
+.sb{display:block;width:100%;padding:13px;margin:8px 0 4px;background:linear-gradient(135deg,var(--a),#22c55e);color:var(--bg);border:none;border-radius:10px;font-family:inherit;font-size:.92rem;font-weight:700;cursor:pointer;letter-spacing:.3px}
+.sb:active{transform:scale(.97);opacity:.9}
+.st{font-size:.66rem;text-transform:uppercase;letter-spacing:1px;font-weight:700;margin:10px 0 5px;padding:3px 7px;border-radius:4px;display:inline-block}
+.st.neck{color:var(--pu);background:rgba(192,132,252,.1)}
+.st.warmup{color:var(--w);background:rgba(251,191,36,.1)}
+.st.main{color:var(--a);background:var(--ag)}
+.st.cool{color:var(--c);background:rgba(56,189,248,.1)}
+.ex{display:flex;align-items:flex-start;gap:7px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04);min-height:40px}
+.ex:last-child{border-bottom:0}
+.ei{width:24px;height:24px;border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.7rem;flex-shrink:0;margin-top:2px;background:rgba(255,255,255,.04);color:var(--td)}
+.ed{flex:1}
+.en{font-size:.82rem;font-weight:600;margin-bottom:1px}
+.er{font-size:.74rem;color:var(--a);font-weight:500}
+.eno{font-size:.7rem;color:var(--tm);margin-top:2px;font-style:italic}
+.es{font-size:.68rem;color:var(--bl);margin-top:2px}
+.yt{display:inline-block;color:#ff4444;font-size:.63rem;font-weight:700;text-decoration:none;background:rgba(255,68,68,.1);padding:1px 5px;border-radius:3px;margin-left:4px;vertical-align:middle}
+.yt:active{background:rgba(255,68,68,.25)}
+
+/* ===== WORKOUT OVERLAY ===== */
+.wo{display:none;position:fixed;inset:0;background:var(--bg);z-index:200;flex-direction:column;overflow:hidden}
+.wo.on{display:flex}
+.wo-top{display:flex;align-items:center;justify-content:space-between;padding:env(safe-area-inset-top,10px) 14px 8px;background:var(--s);border-bottom:1px solid var(--b);flex-shrink:0}
+.wo-x{background:0;border:0;color:var(--tm);font-size:1.5rem;cursor:pointer;padding:4px 8px;min-height:42px;min-width:42px;display:flex;align-items:center;justify-content:center}
+.wo-hd{text-align:center;flex:1}
+.wo-ht{font-size:.78rem;font-weight:700;color:var(--a)}
+.wo-hs{font-size:.65rem;color:var(--tm)}
+.wo-pb{height:4px;background:var(--b);flex-shrink:0}
+.wo-pf{height:100%;background:var(--a);transition:width .4s;border-radius:0 2px 2px 0}
+.wo-bd{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px 18px 110px;text-align:center;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.wo-ph{font-size:.66rem;text-transform:uppercase;letter-spacing:1px;font-weight:700;margin-bottom:10px;padding:4px 12px;border-radius:20px;display:inline-block}
+.wo-ph.neck{color:var(--pu);background:rgba(192,132,252,.12)}
+.wo-ph.warmup{color:var(--w);background:rgba(251,191,36,.12)}
+.wo-ph.main{color:var(--a);background:var(--ag)}
+.wo-ph.cool{color:var(--c);background:rgba(56,189,248,.12)}
+.wo-num{font-family:'DM Serif Display',serif;font-size:3rem;color:var(--a);opacity:.35;line-height:1;margin-bottom:6px}
+.wo-nm{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--t);margin-bottom:10px;line-height:1.2;max-width:360px}
+.wo-rx{font-size:1.05rem;color:var(--a);font-weight:600;margin-bottom:14px;padding:7px 18px;background:var(--ag);border-radius:10px;display:inline-block}
+.wo-no{font-size:.83rem;color:var(--td);max-width:380px;margin:0 auto 10px;line-height:1.5}
+.wo-sw{font-size:.76rem;color:var(--bl);margin-bottom:14px}
+.wo-yl{display:inline-block;color:#ff4444;font-size:.8rem;font-weight:700;text-decoration:none;background:rgba(255,68,68,.12);padding:7px 16px;border-radius:8px;margin-bottom:16px}
+.wo-yl:active{background:rgba(255,68,68,.25)}
+.wo-tm{font-family:'DM Serif Display',serif;font-size:3.8rem;color:var(--w);margin:12px 0;line-height:1;display:none}
+.wo-tm.on{display:block}
+.wo-tb{display:none;gap:8px;margin-bottom:14px;justify-content:center}
+.wo-tb.on{display:flex}
+.wo-tbtn{padding:9px 18px;border-radius:8px;border:none;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;min-height:42px}
+.wo-ts{background:var(--w);color:var(--bg)}
+.wo-tr{background:var(--s2);color:var(--td)}
+.wo-bt{position:fixed;bottom:0;left:0;right:0;display:flex;gap:8px;padding:10px 14px calc(env(safe-area-inset-bottom,10px) + 6px);background:var(--s);border-top:1px solid var(--b);z-index:210}
+.wo-btn{flex:1;padding:13px;border:none;border-radius:10px;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer;min-height:48px}
+.wo-btn:active{transform:scale(.97)}
+.wo-pr{background:var(--s2);color:var(--td)}
+.wo-nx{background:var(--a);color:var(--bg)}
+.wo-dn{background:linear-gradient(135deg,var(--a),#22c55e);color:var(--bg);flex:2}
+
+/* Rest */
+.wo-rs{display:none;flex-direction:column;align-items:center;justify-content:center;padding:30px 18px;text-align:center}
+.wo-rs.on{display:flex;flex:1}
+.wo-rst{font-size:1.1rem;font-weight:600;color:var(--c);margin-bottom:6px}
+.wo-rsn{font-family:'DM Serif Display',serif;font-size:4.5rem;color:var(--c);line-height:1}
+.wo-rsnx{font-size:.82rem;color:var(--tm);margin-top:14px}
+.wo-rsk{background:0;border:1px solid var(--b);color:var(--td);padding:9px 22px;border-radius:8px;font-family:inherit;font-size:.8rem;font-weight:600;cursor:pointer;margin-top:14px;min-height:42px}
+
+/* Complete */
+.wo-cp{text-align:center;padding:30px 18px}
+.wo-cpi{font-size:3.5rem;margin-bottom:12px}
+.wo-cp h2{font-family:'DM Serif Display',serif;font-size:1.6rem;color:var(--a);margin-bottom:6px}
+.wo-cp p{color:var(--td);font-size:.85rem;margin-bottom:18px;line-height:1.5}
+.wo-cpb{display:inline-block;padding:13px 28px;background:var(--a);color:var(--bg);border:none;border-radius:10px;font-family:inherit;font-size:.88rem;font-weight:700;cursor:pointer}
+
+/* Info cards */
+.ic{background:var(--s);border:1px solid var(--b);border-radius:var(--r);padding:16px;margin:18px 0}
+.ic h3{font-size:.85rem;margin-bottom:10px}
+.ic h3.or{color:var(--o)}.ic h3.bl{color:var(--c)}.ic h3.pr{color:var(--pu)}
+.ii{padding:6px 0;border-bottom:1px solid rgba(255,255,255,.04)}
+.ii:last-child{border-bottom:0}
+.ii .it{font-size:.8rem;font-weight:600;margin-bottom:2px}
+.ii .id{font-size:.76rem;color:var(--td);line-height:1.5}
+.pc{background:linear-gradient(135deg,var(--ad),rgba(34,84,61,.3));border:1px solid var(--ad);border-radius:var(--r);padding:16px;margin:18px 0}
+.pc h3{font-size:.85rem;color:var(--a);margin-bottom:8px}
+.pc p{font-size:.78rem;color:var(--td);line-height:1.6;margin-bottom:5px}
+.pc ul{list-style:none;padding:0}
+.pc li{font-size:.78rem;color:var(--td);padding:2px 0 2px 14px;position:relative}
+.pc li::before{content:'\2192';position:absolute;left:0;color:var(--a)}
+.sg{display:flex;gap:7px;align-items:flex-start;padding:5px 0}
+.sgd{width:6px;height:6px;border-radius:50%;margin-top:5px;flex-shrink:0}
+.sgt{font-size:.76rem;color:var(--td);line-height:1.4}
+.phl{display:flex;justify-content:space-between;margin-bottom:3px}
+.phl span{font-size:.66rem;color:var(--tm);text-transform:uppercase;letter-spacing:.5px}
+.phl .ac{color:var(--a);font-weight:600}
+.phb{display:flex;gap:4px;margin-bottom:16px}
+.phs{flex:1;height:4px;border-radius:2px;background:var(--b)}
+.phs.on{background:var(--a)}
+.rpe{background:var(--s);border:1px solid var(--b);border-radius:var(--r);padding:12px;margin:0 0 16px}
+.rpe h3{font-size:.8rem;margin-bottom:6px}
+.rr{display:flex;align-items:center;gap:7px;padding:3px 0}
+.rd{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.rt{font-size:.76rem;color:var(--td)}
+.rt strong{color:var(--t)}
+.ft{text-align:center;padding:24px 0 10px;color:var(--tm);font-size:.7rem;border-top:1px solid var(--b);margin-top:24px}
+.bn{position:fixed;bottom:0;left:0;right:0;background:var(--s);border-top:1px solid var(--b);display:none;justify-content:space-around;padding:5px 0 calc(env(safe-area-inset-bottom,5px));z-index:90}
+@media(display-mode:standalone){.bn{display:flex}.tabs{display:none}.ctr{padding-top:env(safe-area-inset-top,14px)}}
+.bn button{background:0;border:0;color:var(--tm);font-family:inherit;font-size:.63rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 8px;min-width:52px;min-height:42px}
+.bn button.on{color:var(--a)}
+.bn button .ni{font-size:1.1rem}
+@media(max-width:480px){.hero h1{font-size:1.6rem}.ctr{padding:12px 10px 90px}.wo-nm{font-size:1.3rem}.wo-num{font-size:2.5rem}.wo-tm{font-size:3rem}.wo-rsn{font-size:3.5rem}}
+</style>
+</head>
+<body>
+<div class="ctr" id="app">
+<div class="hero"><h1>Project Reclaim</h1><p class="su">8-Week Foundation &middot; Home &middot; Bodyweight</p><span class="bdg">Designed for Abhinav</span></div>
+<div class="pro"><h3>Your Profile</h3><div class="pg">
+<div class="pi"><span class="l">Age</span><span class="v">37</span></div>
+<div class="pi"><span class="l">Stats</span><span class="v">5'11" &middot; 75 kg</span></div>
+<div class="pi"><span class="l">Schedule</span><span class="v">4 days &times; 45 min</span></div>
+<div class="pi"><span class="l">Time</span><span class="v">Morning</span></div>
+<div class="pi"><span class="l">Focus</span><span class="v">Foundation + Liver</span></div>
+<div class="pi"><span class="l">Fix</span><span class="v">Neck + Energy</span></div>
+</div></div>
+<div class="tabs" id="tbar">
+<button class="on" onclick="sTab('program',this)">Program</button>
+<button onclick="sTab('nutrition',this)">Nutrition</button>
+<button onclick="sTab('recovery',this)">Recovery</button>
+<button onclick="sTab('progress',this)">Progress</button>
+</div>
+<div class="tc on" id="t-program">
+<div class="phl"><span class="ac">Wk 1-2: Adapt</span><span>Wk 3-4: Build</span><span>Wk 5-6: Push</span><span>Wk 7-8: Peak</span></div>
+<div class="phb"><div class="phs on"></div><div class="phs"></div><div class="phs"></div><div class="phs"></div></div>
+<div class="rpe"><h3>&#x1F4A1; Intensity Guide</h3>
+<div class="rr"><div class="rd" style="background:var(--a)"></div><span class="rt"><strong>RPE 5-6:</strong> Comfortable. Wk 1-2.</span></div>
+<div class="rr"><div class="rd" style="background:var(--w)"></div><span class="rt"><strong>RPE 6-7:</strong> Moderate. Wk 3-6.</span></div>
+<div class="rr"><div class="rd" style="background:var(--o)"></div><span class="rt"><strong>RPE 7-8:</strong> Challenging. Wk 7-8.</span></div>
+</div>
+<div id="wkC"></div>
+<div class="pc"><h3>&#x1F4C8; How to Progress</h3><p>Each session, try slightly more:</p>
+<ul><li>Add 1-2 reps per set</li><li>Add 1 set</li><li>Reduce rest by 10 sec</li><li>Harder variation</li><li>If too hard, repeat the week</li></ul></div>
+</div>
+<div class="tc" id="t-nutrition">
+<div class="ic" style="border-color:var(--o)"><h3 class="or">&#x1F37D; Nutrition for Fatty Liver</h3>
+<p style="font-size:.76rem;color:var(--td);margin-bottom:12px">Grade 2 fatty liver = nutrition is the other half. I'm not a dietitian &mdash; consult one.</p>
+<div class="ii"><div class="it">&#x1F3AF; Calories (~2,000 kcal)</div><div class="id">Eat at maintenance or slight deficit. Don't crash diet.</div></div>
+<div class="ii"><div class="it">&#x1F969; Protein: 105-120g/day</div><div class="id">Eggs, paneer, curd, dal, chicken/fish. Consider whey protein.</div></div>
+<div class="ii"><div class="it">&#x1F6AB; Cut First</div><div class="id">Sugary drinks, maida/biscuits, fried foods, trans fats.</div></div>
+<div class="ii"><div class="it">&#x2705; Eat More</div><div class="id">Green veg, whole grains, omega-3, fiber. Coffee 2-3 cups/day.</div></div>
+<div class="ii"><div class="it">&#x23F0; Meal Timing</div><div class="id">Light snack pre-workout. Full breakfast within 60 min after.</div></div>
+<div class="ii"><div class="it">&#x1F48A; Supplements</div><div class="id">Vitamin D, B12, Omega-3, Creatine 3-5g. Test D &amp; B12 first.</div></div>
+<div class="ii"><div class="it">&#x1F4A7; Hydration</div><div class="id">3-4 liters daily. 500ml before workout.</div></div>
+</div></div>
+<div class="tc" id="t-recovery">
+<div class="ic"><h3 class="bl">&#x1F634; Recovery</h3>
+<div class="ii"><div class="it">Sleep: 7+ hours</div><div class="id">Wind-down alarm 45 min before bed. HD 560S + audiobook.</div></div>
+<div class="ii"><div class="it">Rest Days</div><div class="id">Walk 15-20 min. Light stretching. Don't sit all day.</div></div>
+<div class="ii"><div class="it">Desk Breaks</div><div class="id">Every 45-60 min: 5 chin tucks + 10 shoulder rolls.</div></div>
+</div>
+<div class="ic"><h3 class="bl">&#x1F6A6; Signals</h3>
+<div class="sg"><div class="sgd" style="background:var(--a)"></div><div class="sgt"><strong>Green:</strong> Mild soreness 24-48h, energized, better sleep.</div></div>
+<div class="sg"><div class="sgd" style="background:var(--w)"></div><div class="sgt"><strong>Yellow:</strong> 3+ day soreness, drained. Repeat week.</div></div>
+<div class="sg"><div class="sgd" style="background:var(--re)"></div><div class="sgt"><strong>Red:</strong> Sharp pain, dizziness, chest pressure. Stop. Doctor.</div></div>
+</div></div>
+<div class="tc" id="t-progress">
+<div class="ic" style="border-color:var(--pu)"><h3 class="pr">&#x1F4CA; Track These</h3>
+<div class="ii"><div class="it">Every 2 Weeks</div><div class="id">Max push-ups, plank hold, squats in 60s, energy 1-10, neck 1-10, waist.</div></div>
+<div class="ii"><div class="it">By Week 4</div><div class="id">Energy up. Neck better. Exercises easier. Discipline becomes habit.</div></div>
+<div class="ii"><div class="it">By Week 8</div><div class="id">More energy. Less neck pain. Push-ups progressed. Waist down. Re-test liver.</div></div>
+<div class="ii"><div class="it">Phase 2</div><div class="id">Add bands/dumbbells, longer HIIT, possibly gym. Come back for Phase 2.</div></div>
+</div>
+<div class="pc"><h3>&#x1F4AC; Come Back Anytime</h3><p>The hardest part is Day 1. You've got this, Abhinav.</p></div>
+</div>
+<div class="ft">Project Reclaim &middot; Abhinav &middot; April 2026<br><span>Consult your doctor before starting.</span></div>
+</div>
+
+<!-- WORKOUT OVERLAY -->
+<div class="wo" id="wo">
+<div class="wo-top">
+<button class="wo-x" onclick="xWo()">&#x2715;</button>
+<div class="wo-hd"><div class="wo-ht" id="woT"></div><div class="wo-hs" id="woS"></div></div>
+<div style="width:42px"></div>
+</div>
+<div class="wo-pb"><div class="wo-pf" id="woP"></div></div>
+<div class="wo-bd" id="woB">
+<div id="woE">
+<div class="wo-ph" id="woPh"></div>
+<div class="wo-num" id="woN"></div>
+<div class="wo-nm" id="woNm"></div>
+<div class="wo-rx" id="woRx"></div>
+<div class="wo-no" id="woNo"></div>
+<div class="wo-sw" id="woSw"></div>
+<div class="wo-tm" id="woTm">00:00</div>
+<div class="wo-tb" id="woTb">
+<button class="wo-tbtn wo-ts" id="woTs" onclick="tTog()">&#x25B6; Start</button>
+<button class="wo-tbtn wo-tr" onclick="tRst()">&#x21BA; Reset</button>
+</div>
+<a class="wo-yl" id="woYl" href="#" target="_blank">&#x25B6; Watch on YouTube</a>
+</div>
+<div class="wo-rs" id="woR">
+<div class="wo-rst">&#x1F4A4; Rest</div>
+<div class="wo-rsn" id="woRn">60</div>
+<div class="wo-rsnx" id="woRnx"></div>
+<button class="wo-rsk" onclick="skR()">Skip &rarr;</button>
+</div>
+<div class="wo-cp" id="woCp" style="display:none">
+<div class="wo-cpi">&#x1F389;</div>
+<h2>Workout Complete!</h2>
+<p id="woCm"></p>
+<button class="wo-cpb" onclick="xWo()">Back to Plan</button>
+</div>
+</div>
+<div class="wo-bt" id="woBt">
+<button class="wo-btn wo-pr" onclick="pEx()">&larr; Prev</button>
+<button class="wo-btn wo-nx" id="woNx" onclick="nEx()">Next &rarr;</button>
+</div>
+</div>
+
+<div class="bn" id="bn">
+<button class="on" onclick="sTabN(this,'program')"><span class="ni">&#x1F4AA;</span>Program</button>
+<button onclick="sTabN(this,'nutrition')"><span class="ni">&#x1F37D;</span>Nutrition</button>
+<button onclick="sTabN(this,'recovery')"><span class="ni">&#x1F634;</span>Recovery</button>
+<button onclick="sTabN(this,'progress')"><span class="ni">&#x1F4CA;</span>Progress</button>
+</div>
+
+<script>
+var PN={neck:"\uD83D\uDFE3 Neck Reset",warmup:"\u2600 Warm-Up",main:"\uD83D\uDCAA Main",cool:"\u2744 Cooldown"};
+var W={"w12":{t:"Weeks 1-2",s:"Adaptation Phase",d:"Build the habit. Should feel manageable.",days:{"A":{n:"Day A",f:"Full Body + Mobility",du:"~40 min",ex:[
+{p:"neck",n:"Chin Tucks",rx:"2 x 10 \u00b7 Hold 3 sec",no:"Sit tall. Pull chin straight back.",yt:"chin+tuck+exercise+correct+form+beginner"},
+{p:"neck",n:"Neck Side Tilts",rx:"5 each side \u00b7 Hold 10 sec",no:"Ear toward shoulder gently.",yt:"neck+side+tilt+stretch+upper+trap+release"},
+{p:"warmup",n:"March in Place",rx:"60 seconds",no:"Lift knees hip height.",yt:"marching+in+place+warm+up+exercise"},
+{p:"warmup",n:"Arm Circles",rx:"10 fwd + 10 back",yt:"arm+circles+warm+up+proper+form"},
+{p:"warmup",n:"Good Mornings",rx:"10 reps",no:"Hands behind head, hinge at hips.",yt:"bodyweight+good+morning+exercise+form"},
+{p:"warmup",n:"Cat-Cow (Standing)",rx:"8 reps",no:"Hands on knees. Round and arch.",yt:"standing+cat+cow+exercise+spine+mobility"},
+{p:"main",n:"Wall Push-Ups",rx:"3 x 10 \u00b7 Rest 60s",no:"Slow and controlled. RPE 5.",sw:"Incline on park bench if too easy",yt:"wall+push+ups+proper+form+beginner",rs:60},
+{p:"main",n:"Bodyweight Squats",rx:"3 x 10 \u00b7 Rest 60s",no:"Sit back like a chair. Knees track toes.",sw:"Chair-assisted if balance is tricky",yt:"bodyweight+squat+proper+form+beginner",rs:60},
+{p:"main",n:"Dead Bug",rx:"3 x 8 each side \u00b7 Rest 45s",no:"Lie on back. Opposite arm+leg extend.",yt:"dead+bug+exercise+beginner+core+form",rs:45},
+{p:"main",n:"Glute Bridge",rx:"3 x 12 \u00b7 Rest 45s",no:"Squeeze glutes at top, hold 2 sec.",yt:"glute+bridge+exercise+proper+form+beginner",rs:45},
+{p:"main",n:"Plank (knees)",rx:"3 x 15-20 sec \u00b7 Rest 45s",no:"Straight line head to knees.",sw:"Forearm plank if wrists hurt",yt:"plank+from+knees+beginner+proper+form",rs:45},
+{p:"cool",n:"Child's Pose",rx:"30 seconds",yt:"child+pose+stretch+beginner",tm:30},
+{p:"cool",n:"Chest Opener",rx:"20 sec each side",no:"Arm on wall/tree, lean forward.",yt:"chest+opener+stretch+doorframe+desk+posture",tm:40},
+{p:"cool",n:"Quad Stretch",rx:"20 sec each side",yt:"standing+quad+stretch+proper+form",tm:40},
+{p:"cool",n:"Shoulder Rolls",rx:"10 fwd + 10 back",yt:"shoulder+rolls+exercise+tension+relief"}
+]},"B":{n:"Day B",f:"Cardio + Core + Mobility",du:"~40 min",ex:[
+{p:"neck",n:"Chin Tucks",rx:"2 x 10 \u00b7 Hold 3 sec",yt:"chin+tuck+exercise+correct+form+beginner"},
+{p:"neck",n:"Shoulder Shrugs",rx:"15 reps \u00b7 Hold 3 sec",yt:"shoulder+shrugs+stretch+desk+workers"},
+{p:"main",n:"Circuit: 3 Rounds",rx:"30 sec each \u00b7 90s rest between",no:"RPE 5-6. Do each move for 30 sec."},
+{p:"main",n:"High Knees March",rx:"30 seconds",yt:"marching+high+knees+beginner+cardio"},
+{p:"main",n:"Step-Touch",rx:"30 seconds",yt:"step+touch+side+to+side+low+impact+cardio"},
+{p:"main",n:"Knee-to-Elbow",rx:"30 sec alternating",no:"Right knee to left elbow, switch.",yt:"standing+knee+to+elbow+exercise+beginner"},
+{p:"main",n:"Squats",rx:"30 seconds",yt:"bodyweight+squat+proper+form+beginner"},
+{p:"main",n:"Standing Punches",rx:"30 seconds",no:"Light & fast. Stress release.",yt:"standing+punches+cardio+exercise+beginner"},
+{p:"main",n:"Dead Bug",rx:"2 x 8 each side",yt:"dead+bug+exercise+beginner+core+form",rs:45},
+{p:"main",n:"Bird Dog",rx:"2 x 8 each \u00b7 Hold 3 sec",no:"All fours. Opposite arm+leg.",yt:"bird+dog+exercise+beginner+core+stability",rs:45},
+{p:"main",n:"90/90 Hip Switch",rx:"8 each side",no:"Sit, knees 90\u00b0. Rotate side to side.",yt:"90+90+hip+switch+mobility+exercise"},
+{p:"main",n:"Thoracic Rotation",rx:"8 each side",no:"All fours, hand behind head. Rotate up.",yt:"thoracic+rotation+quadruped+spine+mobility"},
+{p:"cool",n:"Forward Fold",rx:"30 seconds",yt:"standing+forward+fold+stretch+hamstring",tm:30},
+{p:"cool",n:"Spinal Twist",rx:"20 sec each side",yt:"seated+spinal+twist+stretch+beginner",tm:40},
+{p:"cool",n:"Deep Breathing",rx:"10 breaths \u00b7 4 in, 6 out",no:"Extended exhale lowers cortisol.",yt:"4+7+8+breathing+exercise+stress+relief"}
+]}}},"w34":{t:"Weeks 3-4",s:"Building Phase",d:"Add reps, reduce rest. Feel stronger.",days:{"A":{n:"Day A",f:"Full Body Upgraded",du:"~45 min",ex:[
+{p:"neck",n:"Chin Tucks",rx:"2 x 12 \u00b7 Hold 5 sec",yt:"chin+tuck+exercise+correct+form+beginner"},
+{p:"neck",n:"Neck Isometrics",rx:"4 directions x 8 sec",no:"Press hand against head. Resist.",yt:"neck+isometric+exercises+strengthen+all+directions"},
+{p:"warmup",n:"Low-Impact Jacks",rx:"30 seconds",yt:"low+impact+jumping+jacks+beginner"},
+{p:"warmup",n:"Inchworm",rx:"5 reps",no:"Walk hands to plank, walk back.",yt:"inchworm+exercise+tutorial+beginner"},
+{p:"warmup",n:"World's Greatest Stretch",rx:"4 each side",no:"Lunge, rotate, reach ceiling.",yt:"worlds+greatest+stretch+tutorial+beginner"},
+{p:"main",n:"Incline Push-Ups",rx:"3 x 12 \u00b7 Rest 50s",sw:"Progress to knee push-ups when easy",yt:"incline+push+up+bench+proper+form+beginner",rs:50},
+{p:"main",n:"Squats (pause)",rx:"3 x 15 \u00b7 Rest 50s",no:"2-sec pause at bottom.",yt:"bodyweight+squat+proper+form+beginner",rs:50},
+{p:"main",n:"Reverse Lunges",rx:"3 x 8 each \u00b7 Rest 50s",no:"Step back, safer for knees.",sw:"Split squats if unstable",yt:"reverse+lunge+bodyweight+beginner+form",rs:50},
+{p:"main",n:"Plank",rx:"3 x 25-30 sec \u00b7 Rest 45s",yt:"plank+progression+knees+to+full+beginner",rs:45},
+{p:"main",n:"Single-Leg Bridge",rx:"3 x 8 each \u00b7 Rest 45s",no:"One foot planted, other raised.",yt:"single+leg+glute+bridge+form+tutorial",rs:45},
+{p:"main",n:"Superman",rx:"3 x 8 \u00b7 Hold 3 sec",no:"Face down. Lift arms+legs.",yt:"superman+exercise+lower+back+beginner+form",rs:45},
+{p:"cool",n:"Pigeon Stretch",rx:"30 sec each side",yt:"pigeon+stretch+beginner+hip+opener",tm:60},
+{p:"cool",n:"Chest Opener",rx:"20 sec each side",yt:"chest+opener+stretch+posture+fix",tm:40},
+{p:"cool",n:"Deep Breathing",rx:"8 breaths \u00b7 4 in, 7 out",yt:"4+7+8+breathing+exercise+stress+relief"}
+]},"B":{n:"Day B",f:"Cardio + Core Upgraded",du:"~45 min",ex:[
+{p:"neck",n:"Chin Tucks",rx:"2 x 12 \u00b7 Hold 5 sec",yt:"chin+tuck+exercise+correct+form+beginner"},
+{p:"main",n:"Circuit: 4 Rounds",rx:"40s work / 20s rest \u00b7 75s between",no:"RPE 6-7. One more round than Wk 1-2."},
+{p:"main",n:"High Knees",rx:"40 seconds",yt:"high+knees+exercise+beginner+cardio"},
+{p:"main",n:"Squat to Reach",rx:"40 seconds",no:"Squat, stand, reach overhead.",yt:"squat+to+reach+overhead+exercise"},
+{p:"main",n:"Mountain Climbers",rx:"40 seconds",no:"Plank. Alternate knees. Controlled.",yt:"mountain+climbers+slow+beginner+form"},
+{p:"main",n:"Lateral Lunges",rx:"40 sec alternating",yt:"lateral+lunges+bodyweight+beginner+form"},
+{p:"main",n:"Standing Punches",rx:"40 seconds",yt:"standing+punches+cardio+exercise+beginner"},
+{p:"main",n:"Dead Bug",rx:"3 x 10 each side",yt:"dead+bug+exercise+beginner+core+form",rs:45},
+{p:"main",n:"Bird Dog",rx:"3 x 10 each side",yt:"bird+dog+exercise+beginner+core+stability",rs:45},
+{p:"main",n:"Side Plank (knees)",rx:"2 x 15 sec each",yt:"side+plank+from+knees+beginner+tutorial"},
+{p:"main",n:"Thoracic Rotation",rx:"10 each side",yt:"thoracic+rotation+quadruped+spine+mobility"}
+]}}},"w56":{t:"Weeks 5-6",s:"Intensification",d:"Supersets. Harder variations.",days:{"A":{n:"Day A",f:"Strength Supersets",du:"~45 min",ex:[
+{p:"neck",n:"Chin Tucks",rx:"2 x 12 \u00b7 Hold 5 sec",yt:"chin+tuck+exercise+correct+form+beginner"},
+{p:"neck",n:"Neck Isometrics",rx:"4 dir x 10 sec",yt:"neck+isometric+exercises+strengthen+all+directions"},
+{p:"main",n:"SS1: Push-Ups + Squats",rx:"3 rounds \u00b7 10-12 + 15 \u00b7 Rest 60s",no:"Back-to-back then rest.",sw:"Full push-ups if ready",yt:"knee+push+ups+correct+form+beginner",rs:60},
+{p:"main",n:"SS2: Lunges + Superman",rx:"3 rounds \u00b7 10 each + 10 \u00b7 Rest 60s",yt:"reverse+lunge+bodyweight+beginner+form",rs:60},
+{p:"main",n:"SS3: Bridge + Plank",rx:"3 rounds \u00b7 10 each + 30-40s \u00b7 Rest 45s",yt:"single+leg+glute+bridge+form+tutorial",rs:45},
+{p:"main",n:"Finisher: Wall Sit",rx:"Max hold (30-45 sec) x 2",yt:"wall+sit+exercise+proper+form"}
+]},"B":{n:"Day B",f:"HIIT + Core",du:"~45 min",ex:[
+{p:"neck",n:"Chin Tucks",rx:"2 x 12 \u00b7 Hold 5 sec",yt:"chin+tuck+exercise+correct+form+beginner"},
+{p:"main",n:"HIIT: 5 Rounds",rx:"40s work / 20s rest \u00b7 60s between",no:"RPE 7. Properly challenging."},
+{p:"main",n:"Squat Jumps",rx:"40 sec",sw:"No-jump: fast squats + calf raise",yt:"squat+jumps+beginner+modification+no+jump"},
+{p:"main",n:"Mountain Climbers",rx:"40 sec",yt:"mountain+climbers+proper+form+tutorial"},
+{p:"main",n:"Lunge to Knee Drive",rx:"40 sec alternating",yt:"reverse+lunge+to+knee+drive+exercise"},
+{p:"main",n:"Plank Shoulder Taps",rx:"40 sec",yt:"plank+shoulder+taps+beginner+form"},
+{p:"main",n:"Burpees (no jump)",rx:"40 sec",no:"Squat, step to plank, step up, stand.",yt:"beginner+burpee+no+jump+step+out+modification"},
+{p:"main",n:"Dead Bug",rx:"3 x 12 each side",yt:"dead+bug+exercise+beginner+core+form",rs:45},
+{p:"main",n:"Side Plank",rx:"2 x 20 sec each (feet)",yt:"side+plank+beginner+to+full+progression"},
+{p:"main",n:"Bicycle Crunches",rx:"3 x 12 each side",yt:"bicycle+crunches+proper+form+beginner",rs:45}
+]}}},"w78":{t:"Weeks 7-8",s:"Peak + Deload",d:"Week 7: peak. Week 8: recover.",days:{"A":{n:"Week 7",f:"Peak Performance",du:"45 min",ex:[
+{p:"main",n:"Push-Ups (full)",rx:"Progress to full or max knee reps",no:"Peak week. Give it everything.",yt:"push+up+proper+form+beginner+to+full"},
+{p:"main",n:"Squats (paused)",rx:"3-sec pause \u00b7 20 reps/set",yt:"bodyweight+squat+proper+form+beginner",rs:50},
+{p:"main",n:"Plank",rx:"45-60 sec holds",yt:"plank+progression+knees+to+full+beginner",rs:45},
+{p:"main",n:"HIIT: 6 Rounds",rx:"Same as Wk 5-6 \u00b7 RPE 7-8",no:"6 rounds. Peak intensity."}
+]},"B":{n:"Week 8",f:"Deload & Recover",du:"30-35 min",ex:[
+{p:"cool",n:"Reduced Volume",rx:"Sets -1 \u00b7 Reps -30% \u00b7 RPE 5-6",no:"Body consolidates 7 weeks of gains."},
+{p:"cool",n:"Extra Mobility",rx:"10 min stretching + breathing"},
+{p:"cool",n:"Prioritize Sleep",rx:"Aim 7.5+ hours this week"}
+]}}}};
+
+// Render
+var wkC=document.getElementById("wkC");
+Object.entries(W).forEach(function(e){var wk=e[0],wd=e[1];
+var h='<div style="margin-bottom:16px"><div class="wh" onclick="tW(this)"><span class="wn">'+wd.t.replace("Weeks ","")+'</span><div class="wi"><div class="wt">'+wd.s+'</div><div class="wd">'+wd.d+'</div></div><span class="wg">\u25BC</span></div><div class="wc">';
+Object.entries(wd.days).forEach(function(de){var dk=de[0],dv=de[1];
+h+='<div class="dy"><div class="dh" onclick="tD(this)"><div><span class="dn">'+dv.n+'</span><span class="df">'+dv.f+'</span></div><span class="dd">'+dv.du+'</span></div><div class="dc"><button class="sb" onclick="event.stopPropagation();sW(\''+wk+'\',\''+dk+'\')">\u25B6 START WORKOUT</button>';
+var cp='';
+dv.ex.forEach(function(x,i){
+if(x.p!==cp){cp=x.p;h+='<div class="st '+x.p+'">'+(PN[x.p]||x.p)+'</div>';}
+h+='<div class="ex"><div class="ei">'+(i+1)+'</div><div class="ed"><div class="en">'+x.n+(x.yt?' <a class="yt" href="https://www.youtube.com/results?search_query='+x.yt+'" target="_blank">\u25B6 YT</a>':'')+'</div><div class="er">'+x.rx+'</div>'+(x.no?'<div class="eno">'+x.no+'</div>':'')+(x.sw?'<div class="es">\u21C4 '+x.sw+'</div>':'')+'</div></div>';
+});
+h+='</div></div>';
+});
+h+='</div></div>';
+wkC.innerHTML+=h;
+});
+
+function sTab(id,btn){document.querySelectorAll('.tc').forEach(function(t){t.classList.remove('on')});document.querySelectorAll('.tabs button,.bn button').forEach(function(b){b.classList.remove('on')});document.getElementById('t-'+id).classList.add('on');if(btn)btn.classList.add('on');window.scrollTo({top:0,behavior:'smooth'});}
+function sTabN(btn,id){sTab(id);document.querySelectorAll('.bn button').forEach(function(b){b.classList.remove('on')});btn.classList.add('on');}
+function tW(el){var c=el.nextElementSibling,g=el.querySelector('.wg');c.classList.toggle('op');g.classList.toggle('op');}
+function tD(el){el.nextElementSibling.classList.toggle('op');}
+
+// Workout mode
+var cE=[],cI=0,tI=null,tS=0,tR=false,rI=null,rS=0;
+var ol=document.getElementById('wo');
+
+function sW(wk,dk){var dy=W[wk].days[dk];cE=dy.ex;cI=0;
+document.getElementById('woT').textContent=dy.n+' \u2014 '+dy.f;
+document.getElementById('woS').textContent=W[wk].t+' \u00b7 '+dy.du;
+ol.classList.add('on');document.body.style.overflow='hidden';shE();}
+
+function shE(){if(cI>=cE.length){shCp();return;}
+var x=cE[cI],tot=cE.length;
+document.getElementById('woP').style.width=((cI+1)/tot*100)+'%';
+document.getElementById('woE').style.display='';
+document.getElementById('woR').classList.remove('on');
+document.getElementById('woCp').style.display='none';
+document.getElementById('woBt').style.display='';
+var ph=document.getElementById('woPh');ph.textContent=PN[x.p]||x.p;ph.className='wo-ph '+x.p;
+document.getElementById('woN').textContent=(cI+1)+'/'+tot;
+document.getElementById('woNm').textContent=x.n;
+document.getElementById('woRx').textContent=x.rx;
+var no=document.getElementById('woNo');no.textContent=x.no||'';no.style.display=x.no?'':'none';
+var sw=document.getElementById('woSw');sw.textContent=x.sw?'\u21C4 '+x.sw:'';sw.style.display=x.sw?'':'none';
+var yl=document.getElementById('woYl');if(x.yt){yl.href='https://www.youtube.com/results?search_query='+x.yt;yl.style.display='';}else{yl.style.display='none';}
+clearInterval(tI);tR=false;
+var tm=document.getElementById('woTm'),tb=document.getElementById('woTb');
+if(x.tm){tS=x.tm;tm.textContent=fT(tS);tm.classList.add('on');tm.style.color='';tb.classList.add('on');document.getElementById('woTs').textContent='\u25B6 Start';}
+else{tm.classList.remove('on');tb.classList.remove('on');}
+var nb=document.getElementById('woNx');
+if(cI>=tot-1){nb.textContent='Finish \u2713';nb.className='wo-btn wo-dn';}
+else if(x.rs){nb.textContent='Done \u2192 Rest';nb.className='wo-btn wo-nx';}
+else{nb.textContent='Next \u2192';nb.className='wo-btn wo-nx';}}
+
+function nEx(){clearInterval(tI);tR=false;var x=cE[cI];
+if(x&&x.rs&&cI<cE.length-1){shR(x.rs);}else{cI++;shE();}}
+function pEx(){clearInterval(tI);tR=false;clearInterval(rI);if(cI>0){cI--;shE();}}
+
+function shR(s){document.getElementById('woE').style.display='none';
+document.getElementById('woR').classList.add('on');
+document.getElementById('woBt').style.display='none';
+rS=s;document.getElementById('woRn').textContent=rS;
+var nx=cE[cI+1];document.getElementById('woRnx').textContent=nx?'Up next: '+nx.n:'';
+clearInterval(rI);rI=setInterval(function(){rS--;document.getElementById('woRn').textContent=rS;if(rS<=0)skR();},1000);}
+
+function skR(){clearInterval(rI);cI++;shE();}
+
+function shCp(){document.getElementById('woE').style.display='none';document.getElementById('woR').classList.remove('on');
+document.getElementById('woBt').style.display='none';document.getElementById('woCp').style.display='';
+document.getElementById('woP').style.width='100%';
+document.getElementById('woCm').textContent=cE.length+' exercises done! Hydrate and eat within 60 min.';}
+
+function xWo(){ol.classList.remove('on');document.body.style.overflow='';clearInterval(tI);clearInterval(rI);}
+
+function tTog(){var btn=document.getElementById('woTs');if(tR){clearInterval(tI);tR=false;btn.textContent='\u25B6 Resume';}
+else{tR=true;btn.textContent='\u23F8 Pause';tI=setInterval(function(){tS--;document.getElementById('woTm').textContent=fT(tS);
+if(tS<=0){clearInterval(tI);tR=false;document.getElementById('woTm').textContent='\u2713 Done!';document.getElementById('woTm').style.color='var(--a)';btn.textContent='\u25B6 Start';if(navigator.vibrate)navigator.vibrate([200,100,200]);}},1000);}}
+function tRst(){clearInterval(tI);tR=false;var x=cE[cI];if(x&&x.tm){tS=x.tm;document.getElementById('woTm').textContent=fT(tS);}document.getElementById('woTm').style.color='';document.getElementById('woTs').textContent='\u25B6 Start';}
+function fT(s){var m=Math.floor(s/60),ss=s%60;return(m<10?'0':'')+m+':'+(ss<10?'0':'')+ss;}
+
+if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(function(){});}
+</script>
+</body>
+</html>
